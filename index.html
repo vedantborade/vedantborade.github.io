@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedant Borade — Interactive Portfolio</title>
+  <meta name="description" content="Interactive developer portfolio of Vedant Borade — Computer Science student building web apps, algorithmic solvers, OS demos, and security tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Interactive canvas background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>vedant<span class="accent">.dev</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle dark/light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-sm btn-ghost" href="https://github.com/vedantborade" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to collaborating &amp; building</span>
+        </div>
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Vedant Borade</span>
+        </h1>
+        <p class="hero-typed-row">
+          <span class="typed-prefix">Building</span>
+          <span class="typed-text" id="typedText">web applications</span>
+          <span class="typed-cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero-subtitle">
+          Computer Science student turning real-world problems into clean, practical software — from exact timetable repair solvers and OS concurrency demos to personal finance and steganography tools.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <button class="btn btn-secondary" id="heroCopyEmail" type="button">Copy Email</button>
+          <a class="btn btn-ghost" href="https://github.com/vedantborade" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Portfolio highlights">
+          <div class="stat-card">
+            <span class="stat-num" id="statProjects">5</span>
+            <span class="stat-label">Public Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Live Web Apps</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statSkills">13</span>
+            <span class="stat-label">Core Technologies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h2>Interactive Project Explorer</h2>
+        </div>
+        <p class="section-desc">Filter by category, search by keyword or technology, or click any card for architecture details and links.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="filterPills" role="group" aria-label="Filter projects by category">
+          <button class="pill active" data-filter="all" type="button">All</button>
+          <button class="pill" data-filter="Full-Stack" type="button">Full-Stack</button>
+          <button class="pill" data-filter="Web Apps" type="button">Web Apps</button>
+          <button class="pill" data-filter="Systems" type="button">Systems</button>
+          <button class="pill" data-filter="Security" type="button">Security</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search projects or tech..." aria-label="Search projects or tech" />
+        </div>
+      </div>
+
+      <div class="active-skill-bar" id="activeSkillBar" hidden>
+        <span>Filtering by technology: <strong id="activeSkillLabel"></strong></span>
+        <button class="btn-link" id="clearSkillBtn" type="button">Clear</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p>No projects match your current filter.</p>
+        <button class="btn btn-secondary" id="resetFiltersBtn" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Skills Explorer -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2>Interactive Tech Stack</h2>
+        </div>
+        <p class="section-desc">Click any technology below to filter the project cards that use it.</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- Focus & Goals -->
+    <section class="section" id="focus">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Roadmap</span>
+          <h2>Focus &amp; Goals</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="info-card">
+          <h3>Currently Focused On</h3>
+          <ul class="clean-list">
+            <li>Building full-stack web apps with TypeScript, React, and Next.js</li>
+            <li>Strengthening CS fundamentals — algorithms, operating systems, and cybersecurity</li>
+            <li>Writing cleaner, well-documented, and automatically tested code</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Goals</h3>
+          <ul class="clean-list">
+            <li>Ship and deploy more end-to-end, real-world web applications</li>
+            <li>Build strong habits around testing, Git workflows, and CI/CD</li>
+            <li>Collaborate on engineering projects and contribute to open source</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="contact-card">
+        <span class="eyebrow">Let's Connect</span>
+        <h2>Have an idea or want to collaborate?</h2>
+        <p class="contact-desc">Feel free to reach out by email or explore my code on GitHub.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:vedborade12@gmail.com">Send Email</a>
+          <button class="btn btn-secondary" id="contactCopyEmail" type="button">Copy vedborade12@gmail.com</button>
+          <a class="btn btn-ghost" href="https://github.com/vedantborade" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <strong>Vedant Borade</strong> · Hosted on GitHub Pages</p>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="projectModal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">×</button>
+      <div class="modal-meta">
+        <span class="badge badge-category" id="modalCategory"></span>
+        <span class="modal-type" id="modalType"></span>
+      </div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-block">
+        <h4>Problem</h4>
+        <p id="modalProblem"></p>
+      </div>
+
+      <div class="modal-block">
+        <h4>Highlights &amp; Architecture</h4>
+        <ul class="clean-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h4>Tech Stack</h4>
+        <div class="tag-row" id="modalTags"></div>
+      </div>
+
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
